@@ -1,0 +1,29 @@
+/* Personnalisation du thème Chainlit — couleurs SRM (bleu).
+   La couleur "primary" pilote le bouton d'envoi et les accents de l'interface.
+   Format shadcn : "Teinte Saturation% Luminosité%" (HSL, sans hsl()). */
+
+:root {
+  /* Bleu SRM #0C5AA6 */
+  --primary: 210 87% 35% !important;
+  --primary-foreground: 0 0% 100% !important;
+}
+
+.dark {
+  /* Bleu un peu plus clair pour le thème sombre */
+  --primary: 210 85% 48% !important;
+  --primary-foreground: 0 0% 100% !important;
+}
+
+/* Support de l'arabe (droite-à-gauche).
+   Structure réelle de Chainlit : le texte est dans .message-content > .prose,
+   avec des <div role="article"> (paragraphes) et des <ul>/<li> (listes).
+   unicode-bidi: plaintext aligne chaque bloc selon SA langue :
+   texte arabe -> à droite (RTL), texte français -> à gauche (LTR). */
+.message-content [role="article"],
+.message-content .prose,
+.message-content ul,
+.message-content ol,
+.message-content li {
+  unicode-bidi: plaintext !important;
+  text-align: start !important;
+}

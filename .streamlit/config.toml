@@ -1,0 +1,10 @@
+# Thème du tableau de bord SRM-RSK (couleurs de marque).
+[theme]
+primaryColor = "#0C5AA6"
+backgroundColor = "#F5F8FC"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#1E2A38"
+font = "sans serif"
+
+[server]
+headless = true

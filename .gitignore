@@ -1,0 +1,43 @@
+# --- Secrets / configuration locale (NE JAMAIS COMMITER) ---
+.env
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# --- Données générées ---
+data/evaluation_results/
+data/monitoring.db
+
+# --- Documents mis de côté (doublons) ---
+data/_doublons_ignores/
+
+# --- Caches modèles / outils ---
+.cache/
+.chainlit/
+*.log
+
+# --- IDE / OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# --- Caches d'outils / IDE ---
+.files/
+
+# --- Contenu interne SRM-RSK et livrables de stage (non publiés) ---
+*.pdf
+*.mp4
+data/raw_documents/*
+!data/raw_documents/.gitkeep
+data/testset_prive.json
+docs/
+rapportLatex
+presentationLatex
+gantt .png
+.claude/

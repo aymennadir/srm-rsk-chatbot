@@ -1,0 +1,45 @@
+# --------------------------------------------------------------------------- #
+# Dépendances du chatbot RAG SRM-RSK (toutes gratuites / open source)
+# --------------------------------------------------------------------------- #
+
+# Configuration
+python-dotenv>=1.0.0
+
+# Framework RAG
+langchain-community>=0.3.0
+langchain-core>=0.3.0
+langchain-text-splitters>=0.3.0
+
+# Lecture des documents sources (PDF)
+pypdf>=4.0.0
+
+# Embeddings locaux (sentence-transformers)
+sentence-transformers>=3.0.0
+
+# Base vectorielle
+qdrant-client>=1.10.0
+langchain-qdrant>=0.2.0
+
+# Recherche par mots-clés (BM25) pour le Hybrid Search
+rank-bm25>=0.2.2
+
+# LLM via API Groq (gratuit avec clé API)
+groq>=0.11.0
+
+# Interface de chat
+chainlit>=1.3.0
+
+# Évaluation
+ragas>=0.2.0
+datasets>=2.19.0
+# pyarrow figé : la version 24.x provoque un crash natif (access violation) sous
+# Windows quand elle est chargée avec sentence-transformers. La 21.0.0 est stable
+# et satisfait datasets (>=21).
+pyarrow==21.0.0
+pandas>=2.0.0
+matplotlib>=3.8.0
+seaborn>=0.13.0
+
+# Tableau de bord d'administration (monitoring)
+streamlit>=1.30.0
+plotly>=5.20.0

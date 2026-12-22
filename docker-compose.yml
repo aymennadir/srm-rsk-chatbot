@@ -1,0 +1,104 @@
+version: "3.8"
+
+services:
+
+  n8n:
+    image: n8nio/n8n:latest
+    container_name: srm_n8n
+    restart: unless-stopped
+    ports:
+      - "5678:5678"
+    environment:
+      - N8N_BASIC_AUTH_ACTIVE=true
+      - N8N_BASIC_AUTH_USER=admin
+      - N8N_BASIC_AUTH_PASSWORD=admin123
+      - N8N_HOST=localhost
+      - N8N_PORT=5678
+      - N8N_PROTOCOL=http
+      - DB_TYPE=postgresdb
+      - DB_POSTGRESDB_HOST=postgres
+      - DB_POSTGRESDB_PORT=5432
+      - DB_POSTGRESDB_DATABASE=srm_n8n
+      - DB_POSTGRESDB_USER=srmuser
+      - DB_POSTGRESDB_PASSWORD=srmpass
+      - WEBHOOK_URL=http://localhost:5678/
+      - N8N_CORS_ALLOW_ORIGIN=*
+      - N8N_CORS_ALLOWED_METHODS=GET,POST,OPTIONS
+      - N8N_CORS_ALLOWED_HEADERS=Content-Type,Authorization
+    volumes:
+      - n8n_data:/home/node/.n8n
+    depends_on:
+      - postgres
+    networks:
+      - srm_net
+
+  postgres:
+    image: postgres:15-alpine
+    container_name: srm_postgres
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_USER=srmuser
+      - POSTGRES_PASSWORD=srmpass
+      - POSTGRES_DB=srm_n8n
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - srm_net
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: srm_qdrant
+    restart: unless-stopped
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - qdrant_data:/qdrant/storage
+    networks:
+      - srm_net
+
+  ollama:
+    image: ollama/ollama
+    container_name: srm_ollama
+    restart: unless-stopped
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    networks:
+      - srm_net
+
+  chainlit:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: srm_chatbot_ui
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - QDRANT_HOST=qdrant
+      - QDRANT_PORT=6333
+      - OLLAMA_HOST=http://ollama:11434
+    env_file:
+      - .env
+    volumes:
+      - ./app:/app/app
+      - ./data:/app/data
+    depends_on:
+      - qdrant
+      - ollama
+    networks:
+      - srm_net
+
+volumes:
+  n8n_data:
+  postgres_data:
+  qdrant_data:
+  ollama_data:
+
+networks:
+  srm_net:
+    driver: bridge
